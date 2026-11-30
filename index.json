@@ -3,7 +3,7 @@
   "name": "Bespok3d Official",
   "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
   "author": "bespoked",
-  "updated": "2026-08-31",
+  "updated": "2026-11-22",
   "plugins": [
     {
       "name": "bespok3d-daemon",
@@ -129,17 +129,17 @@
     {
       "name": "fluidd",
       "title": "Fluidd",
-      "version": "0.1.6",
+      "version": "0.2.0",
       "description": "Swaps SM's outdated Fluidd for the current upstream release. You get input-shaper graphs, integrated config/G-code editors, tool-colour preview, modern mesh viz. Uninstall restores the SM-shipped copy automatically; no nginx config touched.",
-      "tagline": "Modern Fluidd v1.37.3: replaces the stock SM build.",
+      "tagline": "Modern Fluidd v1.38.1: replaces the stock SM build.",
       "category": "ui",
       "channel": "stable",
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
       "printer_specific": true,
       "published_at": "2025-10-12",
-      "updated_at": "2026-08-01",
+      "updated_at": "2026-11-22",
       "author": "bespoked",
-      "attributions": "# Attributions - fluidd\n\n**Plugin author:** the Fluidd project (fluidd-core), packaged by Bespok3d\n\nInstalls the Fluidd web interface.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Fluidd | the Fluidd project (fluidd-core), started by Craig Bassett (cadriel) | GPL-3.0 | yes | yes |\n\nThe released Fluidd web bundle is shipped verbatim inside this plugin (currently v1.37.3). Upstream:\nhttps://github.com/fluidd-core/fluidd\n\nThe U1 packaging approach follows the Extended Firmware overlay `62-app-fluidd` (paxx12), GPL-3.0.\n",
+      "attributions": "# Attributions - fluidd\n\n**Plugin author:** the Fluidd project (fluidd-core), packaged by Bespok3d\n\nInstalls the Fluidd web interface.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Fluidd | the Fluidd project (fluidd-core), started by Craig Bassett (cadriel) | GPL-3.0 | yes | yes |\n\nThe released Fluidd web bundle is shipped verbatim inside this plugin (currently v1.38.1). Upstream:\nhttps://github.com/fluidd-core/fluidd\n\nThe U1 packaging approach follows the Extended Firmware overlay `62-app-fluidd` (paxx12), GPL-3.0.\n",
       "license_url": "https://github.com/Bespok3d/fluidd-plugin/blob/dev/fluidd/doc/LICENSE",
       "requires": {
         "capabilities": [
@@ -174,16 +174,17 @@
           "scope": "printer"
         }
       ],
-      "sw_version": "1.37.4",
-      "changelog_url": "https://github.com/Bespok3d/fluidd-plugin/releases/download/fluidd-v0.1.6/fluidd-0.1.6-CHANGELOG.md",
+      "sw_version": "1.38.1",
+      "changelog_url": "https://github.com/Bespok3d/fluidd-plugin/releases/download/plugin-fluidd-v0.2.0/fluidd-0.2.0-CHANGELOG.md",
       "endpoints": [
         {
           "label": "Fluidd",
           "path": "/"
         }
       ],
-      "doc_url": "https://github.com/Bespok3d/fluidd-plugin/releases/download/fluidd-v0.1.6/fluidd-0.1.6-README.md",
-      "download_url": "https://github.com/Bespok3d/fluidd-plugin/releases/download/fluidd-v0.1.6/fluidd-0.1.6.b3",
+      "doc_url": "https://github.com/Bespok3d/fluidd-plugin/releases/download/plugin-fluidd-v0.2.0/fluidd-0.2.0-README.md",
+      "download_url": "https://github.com/Bespok3d/fluidd-plugin/releases/download/plugin-fluidd-v0.2.0/fluidd-0.2.0.b3",
+      "fingerprint": "e8f8944d83a8660246d1daf58ebe9d8259c0f7f1f9d6f4064bc770ec817dc389",
       "deps": []
     },
     {
@@ -713,7 +714,7 @@
     {
       "name": "u1-base-filament-detect",
       "title": "U1 Base: filament detect",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Part of the U1 Base Layer. On its own it changes nothing you can see: it opens the printer's filament detection to plugins so that other plugins can use it.\n\nWhat it opens:\n• A plugin can register a reader for a spool tag the stock firmware does not know, so its own tags fill in the filament details instead of being ignored.\n• A plugin can ask how many filament channels the printer has, and can set the filament details for one of them.\n\nWith no plugin registered, filament detection behaves exactly as it does today. Install this because a plugin you want asks for it. Under the hood it edits Klipper's own program files on the printer. Uninstalling puts the originals back, and it re-applies itself after a firmware update. Snapmaker U1 only.",
       "tagline": "Opens the printer's filament detection to plugins. Alone it changes nothing.",
       "category": "tuning",
@@ -721,7 +722,7 @@
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
       "printer_specific": true,
       "published_at": "2026-08-22",
-      "updated_at": "2026-08-22",
+      "updated_at": "2026-10-29",
       "author": "bespoked",
       "attributions": "# Attributions - u1-base-filament-detect\n\n**Plugin author:** Bespok3d\n\nThe patch in this package is the Bespok3d project's own work. It is applied to Snapmaker's Klipper\nfork, which is GPL-3.0, so the patch is GPL-3.0-only as well.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Snapmaker's Klipper fork | Snapmaker and the Klipper contributors | GPL-3.0 | yes | no |\n",
       "license_url": "https://github.com/Bespok3d/u1-base/blob/dev/u1-base-filament-detect/doc/LICENSE",
@@ -736,15 +737,16 @@
       "conflicts": [],
       "min_daemon_version": "0.14.0",
       "homepage": null,
-      "changelog_url": "https://github.com/Bespok3d/u1-base/releases/download/u1-base-filament-detect-v0.1.0/u1-base-filament-detect-0.1.0-CHANGELOG.md",
-      "doc_url": "https://github.com/Bespok3d/u1-base/releases/download/u1-base-filament-detect-v0.1.0/u1-base-filament-detect-0.1.0-README.md",
-      "download_url": "https://github.com/Bespok3d/u1-base/releases/download/u1-base-filament-detect-v0.1.0/u1-base-filament-detect-0.1.0.b3",
+      "changelog_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-filament-detect-v0.1.1/u1-base-filament-detect-0.1.1-CHANGELOG.md",
+      "doc_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-filament-detect-v0.1.1/u1-base-filament-detect-0.1.1-README.md",
+      "download_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-filament-detect-v0.1.1/u1-base-filament-detect-0.1.1.b3",
+      "release_kind": "live",
       "deps": []
     },
     {
       "name": "u1-base-fm175xx-reader",
       "title": "U1 Base: RFID reader",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Part of the U1 Base Layer. On its own it changes nothing you can see: it opens the printer's RFID reader to plugins so that other plugins can use it.\n\nWhat it opens:\n• A plugin can claim a card the printer could not read, so a tag the stock reader does not understand is still handled instead of being dropped.\n• A plugin can register a handler for a card type, and can talk to the card through the printer's own reader, including NTAG pages and MIFARE Classic blocks.\n\nWith no plugin registered, the reader behaves exactly as it does today. Install this because a plugin you want asks for it. Under the hood it edits Klipper's own program files on the printer. Uninstalling puts the originals back, and it re-applies itself after a firmware update. Snapmaker U1 only.",
       "tagline": "Opens the printer's RFID reader to plugins. Alone it changes nothing.",
       "category": "tuning",
@@ -752,7 +754,7 @@
       "publisher": "679939555819fb5f6423dc68c4388e76bfa9b4e0",
       "printer_specific": true,
       "published_at": "2026-08-22",
-      "updated_at": "2026-08-22",
+      "updated_at": "2026-10-29",
       "author": "bespoked",
       "attributions": "# Attributions - u1-base-fm175xx-reader\n\n**Plugin author:** paxx12 (Extended Firmware overlay `13-patch-rfid`), packaged and extended by Bespok3d\n\nThe patch in this package is applied to Snapmaker's Klipper fork, which is GPL-3.0, so the patch is\nGPL-3.0-only as well. About a fifth of the lines it adds come from `03-fm175xx-reader-enabled-guard.patch`\nin the Extended Firmware overlay `13-patch-rfid`; the patch file itself records that origin in its\nheader.\n\n| Upstream project | Author | Licence | Needed at runtime | Code ships in this package |\n| --- | --- | --- | --- | --- |\n| Snapmaker's Klipper fork | Snapmaker and the Klipper contributors | GPL-3.0 | yes | no |\n| Extended Firmware overlay `13-patch-rfid` | paxx12 | GPL-3.0 | no | yes |\n",
       "license_url": "https://github.com/Bespok3d/u1-base/blob/dev/u1-base-fm175xx-reader/doc/LICENSE",
@@ -767,9 +769,10 @@
       "conflicts": [],
       "min_daemon_version": "0.14.0",
       "homepage": null,
-      "changelog_url": "https://github.com/Bespok3d/u1-base/releases/download/u1-base-fm175xx-reader-v0.1.0/u1-base-fm175xx-reader-0.1.0-CHANGELOG.md",
-      "doc_url": "https://github.com/Bespok3d/u1-base/releases/download/u1-base-fm175xx-reader-v0.1.0/u1-base-fm175xx-reader-0.1.0-README.md",
-      "download_url": "https://github.com/Bespok3d/u1-base/releases/download/u1-base-fm175xx-reader-v0.1.0/u1-base-fm175xx-reader-0.1.0.b3",
+      "changelog_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-fm175xx-reader-v0.1.1/u1-base-fm175xx-reader-0.1.1-CHANGELOG.md",
+      "doc_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-fm175xx-reader-v0.1.1/u1-base-fm175xx-reader-0.1.1-README.md",
+      "download_url": "https://github.com/Bespok3d/u1-base/releases/download/plugin-u1-base-fm175xx-reader-v0.1.1/u1-base-fm175xx-reader-0.1.1.b3",
+      "release_kind": "live",
       "deps": []
     },
     {
