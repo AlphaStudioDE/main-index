@@ -1,7 +1,7 @@
 {
   "name": "u1-audio",
   "title": "U1 Audio",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "description": "USB Audio Class chimes for print start, completion, pause and errors, with Radio Browser search, countries and favorites.",
   "tagline": "Print chimes and internet radio over USB Audio.",
   "category": "system",
@@ -19,10 +19,10 @@
   "provides": [],
   "conflicts": [],
   "require": [],
-  "doc_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v0.2.7/README.md",
-  "download_url": "https://github.com/AlphaStudioDE/U1-Audio/releases/download/v0.2.7/u1-audio-0.2.7-signed.b3",
-  "fingerprint": "6acc33aed915168696f237a529971960e1a05c68cdb5a9778a23d8434f5a474a",
+  "doc_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v0.2.8/README.md",
+  "download_url": "https://github.com/AlphaStudioDE/U1-Audio/releases/download/v0.2.8/u1-audio-0.2.8-signed.b3",
+  "fingerprint": "5feb73593481bea24f7817e03f57494242f069f26e71a0fae846400278361ce8",
   "release_kind": "live",
   "homepage": "https://github.com/AlphaStudioDE/U1-Audio",
-  "license_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v0.2.7/LICENSE"
+  "license_url": "https://github.com/AlphaStudioDE/U1-Audio/blob/v0.2.8/LICENSE"
 }
