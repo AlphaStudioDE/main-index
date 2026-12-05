@@ -1,11 +1,11 @@
 {
   "name": "print-scheduler",
   "title": "Print Scheduler",
-  "version": "0.6.2",
+  "version": "0.7.0",
   "description": "Pick a sliced file that is already on the printer, pick when it should start, and the printer starts it for you at that time.\n\nThe scheduler refuses far more often than it starts. It will not start a job on a printer that is not idle, it will not start a job whose time has already passed, and it records a reason for every job it did not start. It cannot see the bed, so the person scheduling a job is the one promising the bed will be clear.",
   "tagline": "Start a print at a time you choose.",
   "category": "printing",
-  "channel": "experiment",
+  "channel": "testing",
   "publisher": "ebea5883b6b78915f54ce04155d4a458dd7e71ba",
   "printer_specific": false,
   "published_at": "",
@@ -56,7 +56,7 @@
       "userEditable": true
     }
   ],
-  "changelog_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/833317468",
+  "changelog_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/837759384",
   "endpoints": [
     {
       "label": "Print scheduler",
@@ -64,6 +64,6 @@
     }
   ],
   "require": [],
-  "doc_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/833317553",
-  "download_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/833317377"
+  "doc_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/837759443",
+  "download_url": "https://api.github.com/repos/Mauker1/B3_Print_Scheduler/releases/assets/837759326"
 }
