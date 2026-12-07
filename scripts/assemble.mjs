@@ -9,15 +9,13 @@
 
 import { readdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, dirname } from 'node:path'
-import { fileURLToPath, pathToFileURL } from 'node:url'
+import { fileURLToPath } from 'node:url'
 
 import { listRefOwner, servedListUrl } from './list-ref-url.mjs'
 
-// Lazy dynamic import of the sibling b3-builder repo's built core, mirroring
-// Bespok3d/scripts/app-bundle.mjs's importBuilderCore -- one signing implementation, not two.
-export async function importBuilderCore(scriptDir) {
-  const corePath = join(scriptDir, '..', '..', 'b3-builder', 'dist', 'core', 'index.js')
-  return import(pathToFileURL(corePath).href)
+// The builder core from npm: one signing implementation, not two.
+export async function importBuilderCore() {
+  return import('@bespok3d/builder')
 }
 
 // The service graph is resolved by the builder core's implementation, not by a copy living here. This
@@ -25,9 +23,7 @@ export async function importBuilderCore(scriptDir) {
 // raw service NAME, so the published index offered `rfid-service` as a dependency, an id no registry
 // can serve, and every plugin behind it became un-installable. One implementation now decides what a
 // dependency is, and it stops the assembly rather than publishing a name that resolves to nothing.
-const { providerByService, requiredServiceNames, resolveDeps, readProviderSources } = await importBuilderCore(
-  dirname(fileURLToPath(import.meta.url)),
-)
+const { providerByService, requiredServiceNames, resolveDeps, readProviderSources } = await importBuilderCore()
 
 function providersInAtoms(pluginAtoms) {
   return pluginAtoms.map((atom) => ({ name: atom.name, provides: atom.provides ?? [] }))
@@ -200,7 +196,7 @@ export async function assembleSignedIndex(repoDir, atoms, lists, publisher, know
 async function main() {
   const scriptDir = dirname(fileURLToPath(import.meta.url))
   const repoDir = dirname(scriptDir)
-  const builder = await importBuilderCore(scriptDir)
+  const builder = await importBuilderCore()
   const pubkey = await readFile(join(repoDir, 'keys', 'bespok3d-list.pub.asc'), 'utf8')
   const publisher = await builder.publicKeyFingerprint(pubkey)
   const atoms = await readJsonDir(join(repoDir, 'atoms'), '.atom.json')

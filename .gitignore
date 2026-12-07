@@ -5,3 +5,5 @@
 # Staging reads the dev branch's index.json as a repo file, never a release asset.
 index.json
 index.json.sig
+
+node_modules/

@@ -54,7 +54,7 @@ export async function sweepPublishedLists(repoDir, builder) {
 async function main() {
   const scriptDir = dirname(fileURLToPath(import.meta.url))
   const repoDir = join(scriptDir, '..')
-  const swept = await sweepPublishedLists(repoDir, await importBuilderCore(scriptDir))
+  const swept = await sweepPublishedLists(repoDir, await importBuilderCore())
   swept.forEach((list) => process.stdout.write(`${list.verdict === 'ok' ? 'ok  ' : 'BAD '} ${list.name}: ${list.verdict}\n`))
   const broken = swept.filter((list) => list.verdict !== 'ok')
   if (broken.length === 0) {

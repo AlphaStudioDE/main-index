@@ -43,7 +43,7 @@ async function verdictWith(bodyByUrlSuffix) {
   try {
     const armoredPublicKey = await readFile(join(repoDir, 'keys', 'bespok3d-list.pub.asc'), 'utf8')
 
-    return await verdictForList(A_LIST, armoredPublicKey, await importBuilderCore(scriptDir))
+    return await verdictForList(A_LIST, armoredPublicKey, await importBuilderCore())
   } finally {
     globalThis.fetch = realFetch
   }

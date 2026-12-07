@@ -6,17 +6,16 @@ import { createRequire } from 'node:module'
 import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { join } from 'node:path'
 import { assembleSignedIndex, importBuilderCore } from './assemble.mjs'
 import { registerAtoms } from './register-atoms.mjs'
 
-const workspace = join(dirname(fileURLToPath(import.meta.url)), '../..')
-const require = createRequire(join(workspace, 'b3-builder/package.json'))
-const { generateKey } = require('openpgp')
-const builder = await importBuilderCore(dirname(fileURLToPath(import.meta.url)))
-const { verifyPackage } = await import('../../b3-builder/dist/action/verify-package.js')
-const { prepareVersion } = await import('../../b3-builder/dist/action/version-only.js')
+const builderCoreUrl = import.meta.resolve('@bespok3d/builder')
+const { generateKey } = createRequire(builderCoreUrl)('openpgp')
+const builder = await importBuilderCore()
+// The rehearsal runs the Action's own built steps, which the package ships but does not export.
+const { verifyPackage } = await import(new URL('../action/verify-package.js', builderCoreUrl).href)
+const { prepareVersion } = await import(new URL('../action/version-only.js', builderCoreUrl).href)
 
 function networkingGuard() {
   const snapshot = readFileSync(new URL('./fixtures/consumers/networking/tag_version_guard.sh', import.meta.url))

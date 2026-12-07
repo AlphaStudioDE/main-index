@@ -19,7 +19,7 @@ const scriptDir = dirname(fileURLToPath(import.meta.url))
 const repoDir = dirname(scriptDir)
 
 test('the committed index.json and the signature beside it are the same artifact', async () => {
-  const verified = await verifyPublishedIndex(repoDir, await importBuilderCore(scriptDir))
+  const verified = await verifyPublishedIndex(repoDir, await importBuilderCore())
   assert.equal(verified, true)
 })
 
@@ -33,7 +33,7 @@ test('an index edited after signing fails against the signature left beside it',
   const published = await readFile(join(repoDir, 'index.json'), 'utf8')
   await writeFile(join(workDir, 'index.json'), published.replace('"schema_version": 1', '"schema_version": 2'))
 
-  const verified = await verifyPublishedIndex(workDir, await importBuilderCore(scriptDir))
+  const verified = await verifyPublishedIndex(workDir, await importBuilderCore())
 
   assert.equal(verified, false)
   await rm(workDir, { recursive: true, force: true })

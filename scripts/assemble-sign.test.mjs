@@ -21,7 +21,7 @@ const repoDir = dirname(scriptDir)
 const KNOWN_FINGERPRINT = '679939555819FB5F6423DC68C4388E76BFA9B4E0'
 
 test('publicKeyFingerprint derives the committed pubkey fingerprint', async () => {
-  const builder = await importBuilderCore(scriptDir)
+  const builder = await importBuilderCore()
   const pubkey = await readFile(join(repoDir, 'keys', 'bespok3d-list.pub.asc'), 'utf8')
   const fingerprint = await builder.publicKeyFingerprint(pubkey)
   assert.equal(fingerprint.toUpperCase(), KNOWN_FINGERPRINT)
@@ -33,7 +33,7 @@ test('a signature made with REGISTRY_SIGNING_KEY verifies against the committed 
     t.skip('REGISTRY_SIGNING_KEY not set; skipping real sign/verify round trip')
     return
   }
-  const builder = await importBuilderCore(scriptDir)
+  const builder = await importBuilderCore()
   const pubkey = await readFile(join(repoDir, 'keys', 'bespok3d-list.pub.asc'), 'utf8')
   const bytes = Buffer.from('assemble-sign.test.mjs round trip\n', 'utf8')
   const signature = await builder.signDetached(bytes, signingKey)

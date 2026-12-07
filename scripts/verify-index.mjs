@@ -29,7 +29,7 @@ export function verificationFiles(args) {
 async function main() {
   const scriptDir = dirname(fileURLToPath(import.meta.url))
   const repoDir = join(scriptDir, '..')
-  const builder = await importBuilderCore(scriptDir)
+  const builder = await importBuilderCore()
   const verified = (await Promise.all(verificationFiles(process.argv.slice(2)).map((filename) => verifyPublishedIndex(repoDir, builder, filename)))).every(Boolean)
   if (!verified) {
     process.stderr.write(`requested index signatures do not check out against ${ORG_PUBLIC_KEY}\n`)

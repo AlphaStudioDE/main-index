@@ -9,9 +9,8 @@ import { createRequire } from 'node:module'
 import { assembleSignedIndex, importBuilderCore } from './assemble.mjs'
 import { registerAtoms } from './register-atoms.mjs'
 
-const require = createRequire(new URL('../../b3-builder/package.json', import.meta.url))
-const { generateKey } = require('openpgp')
-const builder = await importBuilderCore(new URL('.', import.meta.url).pathname)
+const { generateKey } = createRequire(import.meta.resolve('@bespok3d/builder'))('openpgp')
+const builder = await importBuilderCore()
 
 function atom(name, version, releaseKind) {
   return { name, version, publisher: 'fixture', download_url: `https://fixture.invalid/${name}-${version}.b3`, ...(releaseKind ? { release_kind: releaseKind } : {}) }

@@ -16,10 +16,10 @@ jobs:
   gate:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           path: main-index
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: Bespok3d/lib_bespok3d
           # Pinned to a commit, not a branch: the shared-tooling checkout must be immutable or whoever
@@ -27,14 +27,12 @@ jobs:
           # detectors move. The workflow-pinning guard fails the gate on any non-40-hex ref here.
           ref: 94724bda4ce0fc13438460601a7177ec194bd12a
           path: lib_bespok3d
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
-          node-version: '24'
-      # The release rehearsal also imports dist/action, which the older assembly-only core lacks.
-      - uses: Bespok3d/b3-builder/.github/actions/core@83c7a42a881829fd3c8186fe48cf7aeda5495d91
-        id: builder-core
-      - name: Place the built core beside main-index
-        run: ln -sfn "${{ steps.builder-core.outputs.core-root }}" b3-builder
+          node-version: '26'
+      - name: Install the builder from npm
+        working-directory: main-index
+        run: npm install
       # Passed in because the sign/verify round trip SKIPS without a key, and a test that skips in CI
       # proves nothing about the key that actually signs the published index.
       #
