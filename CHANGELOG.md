@@ -7,6 +7,13 @@ This file starts with the index as it stood for app alpha 33. Anything before th
 
 ---
 
+## Unreleased
+
+### A Staging plugin can carry a build number
+
+A Staging atom's version may now end in `-pre.N` (for example `1.2.3-pre.4`) as well as `-pre`.
+Before, registration refused such an atom as a version that did not match its release kind.
+
 ## 2026-07-30
 
 ### A plugin repository can publish its list as a release asset

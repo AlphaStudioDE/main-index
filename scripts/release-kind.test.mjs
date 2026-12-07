@@ -106,3 +106,13 @@ test('a same-version rebuild with a new fingerprint replaces the incumbent atom'
   registerAtoms(source, target, 'live', ['selected'])
   assert.equal(atomAt(target, 'selected').fingerprint, rebuildFingerprint)
 })
+
+test('registration accepts a Staging build number -pre.N and refuses it as Live', () => {
+  const source = mkdtempSync(join(tmpdir(), 'build-number-source-'))
+  const target = mkdtempSync(join(tmpdir(), 'build-number-target-'))
+  stageAtom(source, atom('selected', '2.0.0-pre.3', 'prerelease'))
+  registerAtoms(source, target, 'prerelease', ['selected'])
+  assert.equal(atomAt(target, 'selected').version, '2.0.0-pre.3')
+  stageAtom(source, atom('selected', '2.0.0-pre.3', 'live'))
+  assert.throws(() => registerAtoms(source, target, 'live', ['selected']), /version\/kind mismatch/)
+})

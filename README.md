@@ -91,7 +91,8 @@ signature over the exact assembled bytes on either branch.
 
 Registration accepts `release-kind` and explicit `selected-ids`, reads only those unit atoms and
 writes the selected `<unit>.atom.json` on the chosen branch. A candidate cannot overwrite its
-incumbent Live atom on `main`.
+incumbent Live atom on `main`. A candidate atom's version ends in `-pre`, or in `-pre.N` when it
+carries a build number; a Live atom's version is plain.
 Candidate registration opens a PR to `dev`; the PR workflow validates its prospective index, and
 merging triggers signed dev assembly. `MAIN_INDEX_TOKEN` needs contents write and pull requests
 write for this step. Live registration remains on `main`.
